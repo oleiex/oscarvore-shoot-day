@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscarvore — Shoot Day Playbook · VIS Integrated</title>
+  <meta name="description" content="Single-camera setup · framing + lighting + delivery · built by VIS Integrated for Oscarvore.">
+  <meta property="og:title" content="Oscarvore — Shoot Day Playbook">
+  <meta property="og:description" content="VIS Integrated · Single-camera production playbook.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0A0A0A;
+      --bg-soft: #0F0F0F;
+      --card: #111111;
+      --card-hover: #161616;
+      --border: #1F1F1F;
+      --border-soft: #161616;
+      --cyan: #00FFFF;
+      --cyan-deep: #00B8D4;
+      --cyan-dim: rgba(0, 255, 255, 0.08);
+      --gold: #FFDB4C;
+      --gold-dim: rgba(255, 219, 76, 0.1);
+      --white: #FFFFFF;
+      --body: #D8D8D8;
+      --muted: #888888;
+      --dim: #555555;
+      --green: #10B981;
+      --red: #EF4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Top gradient bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00FFFF 0%, #00B8D4 50%, #FFDB4C 100%);
+      z-index: 100;
+    }
+
+    /* Sticky header */
+    .nav {
+      position: sticky;
+      top: 3px;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-brand-text .name {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-brand-text .sub {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 400;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-pill {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 255, 255, 0.04) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 78px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+    }
+
+    /* Stats grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Section */
+    section.block {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    h2 .gold { color: var(--gold); }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+
+    /* Reference image */
+    .reference-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 32px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .reference-img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Overlays on reference image */
+    .ref-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ref-grid-line {
+      position: absolute;
+      background: rgba(0, 255, 255, 0.35);
+    }
+
+    .ref-grid-line.vertical { width: 1px; top: 0; bottom: 0; }
+    .ref-grid-line.horizontal { height: 1px; left: 0; right: 0; }
+
+    .ref-label {
+      position: absolute;
+      background: var(--bg);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+    }
+
+    .ref-label.gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ref-caption {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 0;
+      padding: 16px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      border-radius: 0 0 16px 16px;
+      margin-top: -8px;
+    }
+
+    .ref-caption strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Specs table */
+    .specs {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .spec-row:last-child { border-bottom: 0; }
+    .spec-row:hover { background: var(--card-hover); }
+
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    .spec-value {
+      color: var(--white);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .spec-value.gold { color: var(--gold); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+    /* Lighting diagram SVG */
+    .lighting-diagram {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .lighting-diagram svg {
+      width: 100%;
+      height: auto;
+      max-width: 700px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Delivery cues */
+    .delivery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .delivery-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 24px;
+      padding: 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .delivery-row:hover {
+      border-color: var(--cyan);
+      background: var(--card-hover);
+    }
+
+    .delivery-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .delivery-text {
+      color: var(--body);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .checklist-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--cyan);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .checklist-box:hover {
+      background: var(--cyan-dim);
+    }
+
+    .checklist-item.checked .checklist-box {
+      background: var(--cyan);
+      position: relative;
+    }
+
+    .checklist-item.checked .checklist-box::after {
+      content: '✓';
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 12px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .checklist-text {
+      color: var(--body);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .checklist-item.checked .checklist-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Flow timeline */
+    .flow {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .flow::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .flow-item {
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    .flow-item:last-child { padding-bottom: 0; }
+
+    .flow-dot {
+      position: absolute;
+      left: -32px;
+      top: 10px;
+      width: 19px;
+      height: 19px;
+      background: var(--bg);
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-dot::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .flow-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+
+    .flow-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .flow-title {
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .flow-desc {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* CTA section */
+    .cta {
+      padding: 100px 0 80px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta h2 {
+      margin-bottom: 24px;
+    }
+
+    .cta-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--bg);
+      border: 1px solid var(--cyan);
+    }
+
+    .btn-primary:hover {
+      background: var(--white);
+      border-color: var(--white);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--body);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    footer .copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+      .delivery-row { grid-template-columns: 1fr; gap: 8px; }
+      .checklist { grid-template-columns: 1fr; padding: 20px; }
+      .hero { padding: 60px 0 40px; }
+      section.block { padding: 60px 0; }
+      .nav-pill { display: none; }
+    }
+
+    /* Selection */
+    ::selection { background: var(--cyan); color: var(--bg); }
+
+    /* Print */
+    @media print {
+      .nav, .cta, footer { display: none; }
+      body { background: white; color: black; }
+      .card, .specs, .lighting-diagram, .delivery-row, .checklist, .flow-content { background: white; border-color: #ccc; }
+      h1, h2, h3, .spec-value, .delivery-text, .checklist-text, .flow-title { color: black !important; }
+      .gold, .spec-value.gold, .stat-value { color: #aa8800 !important; }
+      .cyan, .section-label, .delivery-label, .flow-time, .spec-label { color: #007799 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <img src="vis-logo.png" alt="VIS Integrated">
+        <div class="nav-brand-text">
+          <span class="name">VIS INTEGRATED</span>
+          <span class="sub">× Oscarvore · Shoot Day Playbook</span>
+        </div>
+      </div>
+      <div class="nav-pill">Confidential</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-label">// Shoot Day Playbook · V1</div>
+        <h1>The <span class="gold">Shot.</span></h1>
+        <p class="hero-sub">Single-camera setup · framing + lighting + delivery dialed in. Read it once · forget it on the day · deliver clean.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">1 CAMERA</div>
+            <div class="stat-label">Main Angle</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3200K</div>
+            <div class="stat-label">Color Temp · Warm</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">4K / 24fps</div>
+            <div class="stat-label">Cinematic</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">~6 FT</div>
+            <div class="stat-label">Cam → Subject</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAMING -->
+  <section class="block" id="framing">
+    <div class="container">
+      <div class="section-label">// 01 · Framing</div>
+      <h2>The <span class="gold">Shot</span> Reference</h2>
+      <p class="section-desc">Single camera, eye-level, centered. Medium close-up — head + shoulders + chest + arms visible. Eyes positioned ⅓ from the top of the frame. The aesthetic below is what we're recreating.</p>
+
+      <div class="reference-wrapper">
+        <img src="reference-shot.jpeg" alt="Reference shot — warm wood paneling, sconces, medium close-up" class="reference-img">
+        <div class="ref-overlay">
+          <!-- Rule of thirds grid lines -->
+          <div class="ref-grid-line vertical" style="left: 33.33%;"></div>
+          <div class="ref-grid-line vertical" style="left: 66.66%;"></div>
+          <div class="ref-grid-line horizontal" style="top: 33.33%;"></div>
+          <div class="ref-grid-line horizontal" style="top: 66.66%;"></div>
+
+          <!-- Eye-line label -->
+          <div class="ref-label gold" style="top: 28%; right: 4%;">EYES @ ⅓</div>
+
+          <!-- Sconces -->
+          <div class="ref-label" style="top: 45%; left: 18%;">WARM SCONCE</div>
+          <div class="ref-label" style="top: 45%; right: 18%;">WARM SCONCE</div>
+
+          <!-- Center -->
+          <div class="ref-label gold" style="bottom: 8%; left: 50%; transform: translateX(-50%);">MEDIUM CLOSE-UP</div>
+        </div>
+      </div>
+      <div class="ref-caption">
+        <strong>WHAT WE'RE COPYING:</strong> Warm wood paneling (vertical slats) · two warm globe sconces visible as background practicals · soft cream center wall · medium close-up framing · eye-level camera · subject centered · slight headroom · warm 3200K color temp throughout. Subject 5-6 ft from background creates depth.
+      </div>
+
+      <div class="specs">
+        <div class="spec-row">
+          <div class="spec-label">Aspect Ratio</div>
+          <div class="spec-value">16:9 horizontal</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Camera Height</div>
+          <div class="spec-value">Eye-level — not above, not below</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Subject Position</div>
+          <div class="spec-value">Centered horizontally · eyes ⅓ from top</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Cam → Subject Distance</div>
+          <div class="spec-value">5-6 ft (natural face geometry)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Subject → Wall Distance</div>
+          <div class="spec-value">5-6 ft (depth + soft background fall-off)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Headroom</div>
+          <div class="spec-value">Small — top of head ~10-15% from top of frame</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Focal Length</div>
+          <div class="spec-value gold">50mm or 85mm equivalent</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Aperture</div>
+          <div class="spec-value gold">f/2.8 — f/4 (soft background separation)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Hands</div>
+          <div class="spec-value">Visible — gesture naturally when emphasizing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTING -->
+  <section class="block" id="lighting">
+    <div class="container">
+      <div class="section-label">// 02 · Lighting</div>
+      <h2>The <span class="gold">Look</span></h2>
+      <p class="section-desc">Warm + cinematic. Soft key from front camera-left at 45°. Warm sconces in background add depth. NO daylight · NO overhead · NO mixed color temps.</p>
+
+      <div class="lighting-diagram">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <rect x="0" y="0" width="700" height="320" fill="#0F0F0F" rx="8"/>
+
+          <!-- Back wall -->
+          <rect x="60" y="20" width="580" height="12" fill="#3A2818"/>
+          <text x="350" y="50" text-anchor="middle" fill="#888888" font-family="JetBrains Mono, monospace" font-size="10">BACK WALL · warm wood + sconces</text>
+
+          <!-- Sconces -->
+          <circle cx="200" cy="26" r="6" fill="#D9A56A"/>
+          <circle cx="200" cy="26" r="14" fill="#D9A56A" opacity="0.25"/>
+          <text x="200" y="75" text-anchor="middle" fill="#888888" font-family="JetBrains Mono, monospace" font-size="9">sconce</text>
+
+          <circle cx="500" cy="26" r="6" fill="#D9A56A"/>
+          <circle cx="500" cy="26" r="14" fill="#D9A56A" opacity="0.25"/>
+          <text x="500" y="75" text-anchor="middle" fill="#888888" font-family="JetBrains Mono, monospace" font-size="9">sconce</text>
+
+          <!-- Subject -->
+          <circle cx="350" cy="180" r="18" fill="#4A8FCB"/>
+          <text x="350" y="185" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">YOU</text>
+
+          <!-- Camera -->
+          <rect x="335" y="265" width="30" height="20" fill="#FFFFFF" rx="3"/>
+          <polygon points="335,265 320,235 380,235 365,265" fill="#888888" opacity="0.4"/>
+          <text x="350" y="304" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CAMERA</text>
+
+          <!-- Key light -->
+          <rect x="200" y="155" width="30" height="22" fill="#FFDB4C" rx="3"/>
+          <text x="215" y="170" text-anchor="middle" fill="#0A0A0A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">KEY</text>
+          <polygon points="230,155 230,177 340,170 340,190" fill="#FFDB4C" opacity="0.18"/>
+          <text x="215" y="200" text-anchor="middle" fill="#FFDB4C" font-family="JetBrains Mono, monospace" font-size="9">softbox 4ft+ · 3200K</text>
+          <text x="215" y="213" text-anchor="middle" fill="#FFDB4C" font-family="JetBrains Mono, monospace" font-size="9">45° · eye-level</text>
+
+          <!-- Fill -->
+          <rect x="470" y="160" width="22" height="16" fill="none" stroke="#FFFFFF" stroke-width="1.5" rx="2"/>
+          <text x="481" y="172" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">FILL</text>
+          <polygon points="470,160 470,176 360,170 360,190" fill="#FFFFFF" opacity="0.08"/>
+          <text x="481" y="195" text-anchor="middle" fill="#888888" font-family="JetBrains Mono, monospace" font-size="9">bounce / dimmed</text>
+
+          <!-- Distance markers -->
+          <line x1="350" y1="200" x2="350" y2="232" stroke="#555555" stroke-width="0.8" stroke-dasharray="2,2"/>
+          <text x="368" y="220" fill="#888888" font-family="JetBrains Mono, monospace" font-size="9">cam ↔ subject · 5-6 ft</text>
+
+          <line x1="350" y1="162" x2="350" y2="40" stroke="#555555" stroke-width="0.8" stroke-dasharray="2,2"/>
+          <text x="368" y="100" fill="#888888" font-family="JetBrains Mono, monospace" font-size="9">subject ↔ wall · 5-6 ft</text>
+        </svg>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Key Light</h3>
+          <p>Softbox 4ft+ (or large diffused source). Camera-left at 45°. Eye-level — never above.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Color Temp</h3>
+          <p>3200K — 3500K (warm). Match the practical sconces. <strong style="color: var(--red);">Never</strong> daylight 5600K — too clinical.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Fill</h3>
+          <p>Bounce card OR small dimmed light at camera-right. Subtle — don't overpower the key.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3>Practicals</h3>
+          <p>Two warm wall sconces visible in background. Adds depth, motivates the warm look.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">05</div>
+          <h3>Backdrop</h3>
+          <p>Warm wood panels OR cream wall. Slightly out of focus from the f/2.8-4 aperture.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background: rgba(239,68,68,0.1); border-color: var(--red); color: var(--red);">⊘</div>
+          <h3 style="color: var(--red);">Never</h3>
+          <p>Overhead light (panda eyes) · daylight 5600K (clinical) · mixed color temps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMERA + AUDIO + WARDROBE -->
+  <section class="block" id="specs">
+    <div class="container">
+      <div class="section-label">// 03 · Production Specs</div>
+      <h2>Camera · Audio · <span class="gold">Wardrobe</span></h2>
+      <p class="section-desc">Lock these settings before the first take. Confirm with the studio operator on setup.</p>
+
+      <h3 style="color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;">CAMERA SETTINGS</h3>
+      <div class="specs" style="margin-bottom: 32px;">
+        <div class="spec-row">
+          <div class="spec-label">Resolution</div>
+          <div class="spec-value gold">4K (3840 × 2160)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Frame Rate</div>
+          <div class="spec-value gold">24fps (cinematic) — 30fps if cutting w/ phone B-roll</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Shutter Speed</div>
+          <div class="spec-value gold">1/50 sec (180° rule)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">ISO</div>
+          <div class="spec-value">Native ISO — 640 or 800 typical</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">White Balance</div>
+          <div class="spec-value gold">Manual 3500K (do NOT use auto WB)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Focus</div>
+          <div class="spec-value">Eye-AF locked on · re-confirm before each take</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Codec / Profile</div>
+          <div class="spec-value">ProRes if available · h.264 100Mbps+ minimum</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Color Profile</div>
+          <div class="spec-value">Log (if grading) — otherwise Rec.709 standard</div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;">AUDIO</h3>
+      <div class="specs" style="margin-bottom: 32px;">
+        <div class="spec-row">
+          <div class="spec-label">Primary Mic</div>
+          <div class="spec-value">Lav mic on collar · Rode Wireless Go II or DJI Mic</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Backup Mic</div>
+          <div class="spec-value">Boom or shotgun if studio has it</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Pre-record Test</div>
+          <div class="spec-value">30-60s test clip · playback to check levels + clarity</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Phone</div>
+          <div class="spec-value">Airplane mode + face down — prevents buzz interference</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Room Tone</div>
+          <div class="spec-value">Record 30 sec of silence — editor needs for clean cuts</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Studio AC / Fan</div>
+          <div class="spec-value">OFF during recording — audio interference</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Voice Level</div>
+          <div class="spec-value">Projected but conversational · consistent throughout</div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;">WARDROBE</h3>
+      <div class="specs">
+        <div class="spec-row">
+          <div class="spec-label">Color</div>
+          <div class="spec-value">Solid · muted/deep tones (blue · charcoal · forest · burgundy)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Avoid</div>
+          <div class="spec-value" style="color: var(--red);">Pure white (blooms) · pure black · logos · patterns · stripes</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Fit</div>
+          <div class="spec-value">Fitted but comfortable · t-shirt or henley · no loose collars</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Jewelry</div>
+          <div class="spec-value">Minimal · no reflective pieces that catch key light awkwardly</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Hair</div>
+          <div class="spec-value">Settled · no flyaways · check before each take</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="block" id="delivery">
+    <div class="container">
+      <div class="section-label">// 04 · Delivery</div>
+      <h2>On <span class="gold">Camera</span></h2>
+      <p class="section-desc">How to perform. Memorize the hook · freestyle the meat · breathe between sentences. Pauses sell authority.</p>
+
+      <div class="delivery-list">
+        <div class="delivery-row">
+          <div class="delivery-label">Eyes</div>
+          <div class="delivery-text">Look at the camera <strong>lens</strong> — not the screen. The lens is your audience's eyes.</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">First 8 Sec</div>
+          <div class="delivery-text">Memorized verbatim. The hook decides if they stay or scroll. Don't improvise the opening.</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">Pace</div>
+          <div class="delivery-text"><strong>Slower</strong> than feels natural. Full breath between sentences. Pauses are weight.</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">Posture</div>
+          <div class="delivery-text">Upright · shoulders back · slight forward lean toward camera (signals intent).</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">Hands</div>
+          <div class="delivery-text">Gesture naturally when emphasizing. Don't grip the desk. Free hands.</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">Energy</div>
+          <div class="delivery-text">Match the topic. Calm authority for educational · slightly elevated for spicy takes.</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">Smile</div>
+          <div class="delivery-text">Subtle — with your eyes. Especially on intros and outros. Don't grin. Don't deadpan.</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-label">Breath Reset</div>
+          <div class="delivery-text">One full inhale + exhale BEFORE each take. Resets your voice and presence.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="block" id="checklist">
+    <div class="container">
+      <div class="section-label">// 05 · On-Set Checklist</div>
+      <h2>Have <span class="gold">These</span> Ready</h2>
+      <p class="section-desc">Out-of-frame but within arm's reach. Tap each box as you confirm.</p>
+
+      <div class="checklist" id="checklist-grid">
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Water bottle (room temp, not ice cold)</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Throat lozenges or honey (voice support)</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Lint roller for shirt</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Mirror — quick look check before each take</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Phone on airplane mode + face down</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Backup memory card</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Backup battery + charging cable</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">"Recording — Do Not Enter" sign on door</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Notepad with hook printed at eye-level</div></div>
+        <div class="checklist-item" onclick="this.classList.toggle('checked')"><div class="checklist-box"></div><div class="checklist-text">Pen — mark good takes vs throwaways</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOOT FLOW -->
+  <section class="block" id="flow">
+    <div class="container">
+      <div class="section-label">// 06 · Shoot Day Flow</div>
+      <h2>The <span class="gold">Sequence</span></h2>
+      <p class="section-desc">7 phases from arrival to wrap. Stay on the rhythm and you'll cut through both videos in one session.</p>
+
+      <div class="flow">
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">30 min before</div>
+            <div class="flow-title">Arrive · setup · sound check</div>
+            <div class="flow-desc">Test framing, sound levels, lighting fall-off on your face. Adjust before we start.</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">15 min before</div>
+            <div class="flow-title">Zoom with Oliver — script consult</div>
+            <div class="flow-desc">We jump on call, lock the hook delivery, confirm the angles, talk through key beats.</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">First take</div>
+            <div class="flow-title">Hook only — 3 takes minimum</div>
+            <div class="flow-desc">Just the opening 8 seconds. Multiple takes. Pick the best one as the anchor for the whole video.</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">Body recording</div>
+            <div class="flow-title">Section by section · 2-3 takes each</div>
+            <div class="flow-desc">Mark the best take with a clap or verbal "take 2 good." Keeps editing fast.</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">Outro + CTA</div>
+            <div class="flow-title">Same energy as the hook</div>
+            <div class="flow-desc">Don't trail off. End with the same intentionality you opened with.</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">Insurance shots</div>
+            <div class="flow-title">B-roll: hands on laptop · notes · contemplative</div>
+            <div class="flow-desc">Quick cutaways the editor uses to mask cuts and add texture. 5-10 second clips, multiple variations.</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-dot"></div>
+          <div class="flow-content">
+            <div class="flow-time">Wrap</div>
+            <div class="flow-title">Room tone · then we're done</div>
+            <div class="flow-desc">30 sec of silence in the room. Editor needs this for clean cuts. Then pack up.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="section-label">// Let's Cook</div>
+      <h2>Ready when <span class="gold">you are.</span></h2>
+      <p class="cta-sub">Read this once · screenshot the checklist · forget it on the day. Just deliver clean.</p>
+      <div class="cta-actions">
+        <a href="#framing" class="btn btn-primary">Back to the Shot →</a>
+        <a href="javascript:window.print()" class="btn btn-secondary">Print / Save PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="copy">VIS INTEGRATED © 2026</div>
+      <div class="copy">× Oscarvore · Shoot Day Playbook · V1</div>
+      <a href="https://visintegrated.com">visintegrated.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
